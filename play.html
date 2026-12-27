@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>飛行模擬</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="飛行模擬"><meta name="theme-color" content="#0b0f13"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0b0f13;touch-action:none}iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0}#p{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}</style></head>
+<body><div id="p"></div><script>
+// Opened from the Home Screen icon. iPhones cannot be told to lie sideways, so on an upright phone the game itself is laid on its side:
+// it runs in a frame that is turned a quarter, and the browser turns every touch with it. Held sideways, or on a tablet, nothing is turned.
+window.SHELL = true; const f = document.createElement('iframe'), p = getComputedStyle(document.querySelector('#p')); f.allow = 'fullscreen; autoplay'; f.title = '飛行模擬'; f.src = './?app';
+function fit() { const w = innerWidth, h = innerHeight, t = h > w && w < 600, s = f.style; s.width = (t ? h : w) + 'px'; s.height = (t ? w : h) + 'px'; s.transform = t ? 'translateX(' + w + 'px) rotate(90deg)' : '';
+  const i = { top: p.paddingTop, right: p.paddingRight, bottom: p.paddingBottom, left: p.paddingLeft }, o = t ? { top: i.right, right: i.bottom, bottom: i.left, left: i.top } : i, d = f.contentDocument; if (d && d.documentElement) for (const k in o) d.documentElement.style.setProperty('--in-' + k, o[k]); }
+document.body.append(f); fit(); addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 300)); f.addEventListener('load', fit); let n = 0; const w = setInterval(() => { fit(); if (++n > 60) clearInterval(w); }, 250); // the frame's own page takes a while to come
+</script></body></html>
