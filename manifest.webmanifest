@@ -1,2 +1,2 @@
-{ "name": "ATR 72-600 駕駛艙模擬（非官方）", "short_name": "飛行模擬", "lang": "zh-Hant", "id": "./", "start_url": "./play.html", "scope": "./", "orientation": "landscape", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "background_color": "#0b0f13", "theme_color": "#0b0f13",
+{ "name": "飛行模擬：ATR 72-600、Cessna 172（非官方）", "short_name": "飛行模擬", "lang": "zh-Hant", "id": "./", "start_url": "./play.html", "scope": "./", "orientation": "landscape", "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "background_color": "#0b0f13", "theme_color": "#0b0f13",
   "icons": [{ "src": "icon-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }] }
